@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ринат и Александра</title>
+    <style>
+        :root {
+            --jungle-dark: #1a3a1a;
+            --jungle-mid: #2d5a27;
+            --jungle-leaf: #3a7a30;
+            --jungle-light: #5a9e4b;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --gold: #c8a84e;
+            --warm-brown: #6b4226;
+            --text-dark: #2c2416;
+            --text-soft: #4a3f2f;
+            --accent-green: #7cb342;
+            --accent-teal: #2e7d5b;
+            --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.18);
+            --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.13);
+            --radius-lg: 28px;
+            --radius-md: 20px;
+            --radius-sm: 14px;
+            --font-medium: 1.05rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background-color: #1a3a1a;
+            background-image:
+                radial-gradient(ellipse at 20% 80%, rgba(34, 85, 34, 0.7) 0%, transparent 55%),
+                radial-gradient(ellipse at 75% 15%, rgba(45, 100, 40, 0.6) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 70%, rgba(20, 60, 20, 0.8) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 30%, rgba(55, 115, 45, 0.5) 0%, transparent 45%),
+                radial-gradient(circle at 50% 0%, rgba(255, 220, 120, 0.25) 0%, transparent 40%),
+                radial-gradient(circle at 30% 20%, rgba(255, 240, 160, 0.15) 0%, transparent 30%),
+                linear-gradient(175deg,
+                    #1e4420 0%, #244d25 8%, #1b3d1c 18%,
+                    #235225 28%, #1a3f1b 38%, #1f4a21 48%,
+                    #1c4020 58%, #214e24 68%, #183d1a 78%,
+                    #1f4522 88%, #1a3c1c 100%);
+            background-attachment: fixed;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse at 12% 8%, rgba(180, 210, 140, 0.13) 0%, transparent 35%),
+                radial-gradient(ellipse at 88% 12%, rgba(190, 220, 150, 0.10) 0%, transparent 30%),
+                radial-gradient(ellipse at 25% 55%, rgba(200, 225, 155, 0.07) 0%, transparent 40%),
+                radial-gradient(ellipse at 70% 75%, rgba(170, 200, 130, 0.09) 0%, transparent 35%),
+                radial-gradient(ellipse at 5% 90%, rgba(0, 0, 0, 0.25) 0%, transparent 50%),
+                radial-gradient(ellipse at 95% 85%, rgba(0, 0, 0, 0.2) 0%, transparent 45%),
+                radial-gradient(ellipse at 50% 95%, rgba(0, 0, 0, 0.22) 0%, transparent 50%);
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.55;
+            background:
+                radial-gradient(ellipse 100px 180px at 8% 25%, rgba(60, 130, 50, 0.35) 0%, transparent 70%),
+                radial-gradient(ellipse 80px 150px at 15% 40%, rgba(50, 115, 40, 0.3) 0%, transparent 70%),
+                radial-gradient(ellipse 110px 170px at 85% 20%, rgba(55, 125, 45, 0.33) 0%, transparent 70%),
+                radial-gradient(ellipse 90px 160px at 78% 35%, rgba(45, 110, 38, 0.3) 0%, transparent 70%),
+                radial-gradient(ellipse 70px 140px at 22% 70%, rgba(48, 118, 42, 0.28) 0%, transparent 70%),
+                radial-gradient(ellipse 95px 155px at 90% 65%, rgba(42, 105, 36, 0.3) 0%, transparent 70%),
+                radial-gradient(ellipse 85px 145px at 40% 88%, rgba(50, 120, 44, 0.27) 0%, transparent 70%),
+                radial-gradient(circle 40px at 18% 18%, rgba(120, 180, 80, 0.22) 0%, transparent 70%),
+                radial-gradient(circle 35px at 82% 10%, rgba(130, 185, 85, 0.2) 0%, transparent 70%),
+                radial-gradient(circle 30px at 30% 62%, rgba(115, 175, 75, 0.18) 0%, transparent 70%),
+                radial-gradient(circle 38px at 68% 58%, rgba(125, 180, 78, 0.19) 0%, transparent 70%),
+                radial-gradient(circle 32px at 10% 78%, rgba(110, 170, 72, 0.17) 0%, transparent 70%),
+                radial-gradient(circle 36px at 92% 48%, rgba(118, 178, 76, 0.18) 0%, transparent 70%);
+        }
+
+        .main-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 680px;
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+
+        .hero-title {
+            text-align: center;
+            color: #fff;
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.5);
+            margin-bottom: 2px;
+            line-height: 1.3;
+        }
+        .hero-title .emoji-accent {
+            font-size: 1.7rem;
+            display: inline-block;
+            animation: sway 3.5s ease-in-out infinite;
+        }
+        .hero-title .emoji-accent:nth-child(1) {
+            animation-delay: 0s;
+        }
+        .hero-title .emoji-accent:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes sway {
+            0%,
+            100% {
+                transform: rotate(0deg) translateY(0);
+            }
+            25% {
+                transform: rotate(4deg) translateY(-4px);
+            }
+            50% {
+                transform: rotate(-3deg) translateY(-2px);
+            }
+            75% {
+                transform: rotate(2deg) translateY(-5px);
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 28px 30px 30px;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            border: 1px solid rgba(180, 200, 150, 0.35);
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 38px rgba(0, 0, 0, 0.22);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            border-radius: 5px 5px 0 0;
+        }
+        .card.child::before {
+            background: linear-gradient(90deg, #c8a84e, #e6c96a, #c8a84e);
+        }
+        .card.parent::before {
+            background: linear-gradient(90deg, #e8734a, #f5976b, #e8734a);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .card-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+            object-fit: cover;
+            background: #fef9e7;
+            box-shadow: 0 3px 12px rgba(180, 150, 60, 0.2);
+        }
+        .card.child .card-icon {
+            background: #fef9e7;
+            box-shadow: 0 3px 12px rgba(180, 150, 60, 0.2);
+        }
+        .card.parent .card-icon {
+            background: #fff0ea;
+            box-shadow: 0 3px 12px rgba(200, 100, 50, 0.2);
+        }
+
+        .card-title-group {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .card-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+            color: #8b7355;
+        }
+        .card-name {
+            font-size: 1.45rem;
+            font-weight: 750;
+            color: var(--text-dark);
+            letter-spacing: 0.02em;
+            line-height: 1.1;
+        }
+
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: var(--font-medium);
+            color: var(--text-soft);
+            background: #f9f7f1;
+            border-radius: var(--radius-sm);
+            padding: 13px 16px;
+            line-height: 1.4;
+        }
+        .info-row .row-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        .info-row .row-label {
+            font-weight: 650;
+            color: #5c4a2e;
+            white-space: nowrap;
+            font-size: 0.9rem;
+            letter-spacing: 0.03em;
+        }
+        .info-row .row-value {
+            font-weight: 500;
+            color: #3d3020;
+            font-size: var(--font-medium);
+        }
+
+        /* Блок с фото (как у мечты, но для родителя) */
+        .image-row {
+            background: #f9f7f1;
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .image-row img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+            object-fit: cover;
+        }
+
+        /* Блок мечты с фотографией */
+        .dream-highlight {
+            background: linear-gradient(135deg, #fffde7, #fff9d6) !important;
+            border: 1.5px dashed #d4b84c;
+            border-radius: var(--radius-sm) !important;
+            padding: 15px 18px !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px !important;
+            animation: dreamPulse 3.5s ease-in-out infinite;
+        }
+        @keyframes dreamPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(200, 168, 50, 0.25);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(200, 168, 50, 0);
+            }
+        }
+        .dream-photo {
+            width: 100%;
+            max-width: 260px;
+            height: auto;
+            max-height: 210px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+            margin-top: 4px;
+        }
+        .dream-text .row-label {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 650;
+            color: #5c4a2e;
+            font-size: 0.9rem;
+            letter-spacing: 0.03em;
+        }
+        .dream-text .row-value {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #5c3d0a;
+        }
+
+        .superpower-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #ffe0d0, #ffcdb5);
+            color: #a04020;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            letter-spacing: 0.04em;
+            animation: superSpark 2.5s ease-in-out infinite;
+        }
+        @keyframes superSpark {
+            0%,
+            100% {
+                box-shadow: 0 0 6px rgba(230, 100, 50, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 18px rgba(230, 100, 50, 0.7), 0 0 30px rgba(255, 150, 80, 0.35);
+            }
+        }
+
+        .vine-connector {
+            text-align: center;
+            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.7);
+            letter-spacing: 0.2em;
+            animation: vineWave 2.8s ease-in-out infinite;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            user-select: none;
+            line-height: 1;
+        }
+        @keyframes vineWave {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(6px);
+            }
+            50% {
+                transform: translateX(-4px);
+            }
+            75% {
+                transform: translateX(3px);
+            }
+        }
+
+        .footer-note {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 0.85rem;
+            letter-spacing: 0.04em;
+            margin-top: 2px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+        }
+        .footer-note span {
+            color: #ffe9a0;
+            font-weight: 600;
+        }
+
+        @media (max-width: 500px) {
+            .card {
+                padding: 20px 18px 22px;
+                border-radius: var(--radius-md);
+            }
+            .card-header {
+                gap: 10px;
+            }
+            .card-icon {
+                width: 42px;
+                height: 42px;
+                font-size: 1.5rem;
+                border-radius: 12px;
+            }
+            .card-name {
+                font-size: 1.25rem;
+            }
+            .info-row {
+                padding: 10px 13px;
+                font-size: 0.95rem;
+                border-radius: 12px;
+                gap: 7px;
+            }
+            .hero-title {
+                font-size: 1.25rem;
+            }
+            .dream-photo {
+                max-width: 200px;
+                max-height: 160px;
+            }
+            .image-row img {
+                max-width: 240px;
+            }
+            .main-wrapper {
+                gap: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <div class="hero-title">
+            <span class="emoji-accent">🌿</span>
+            Семейная полянка в джунглях
+            <span class="emoji-accent">🌿</span>
+        </div>
+
+        <!-- Карточка ребёнка — Ринат -->
+        <div class="card child">
+            <div class="card-header">
+                <div class="card-icon">👦</div>
+                <div class="card-title-group">
+                    <span class="card-label">🌟 Ребёнок</span>
+                    <span class="card-name">Ринат</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="info-row">
+                    <span class="row-icon">🎂</span>
+                    <span class="row-label">Возраст:</span>
+                    <span class="row-value">11 лет</span>
+                </div>
+                <div class="info-row dream-highlight">
+                    <div class="dream-text">
+                        <span class="row-label">Заветная мечта:</span>
+                        <span class="row-value">Стать чемпионом мира по шахматам</span>
+                    </div>
+                    <img src="https://cdnstatic.rg.ru/uploads/images/2025/11/23/ria_8965769hr_008.jpg" alt="Фото Рината" class="dream-photo" />
+                </div>
+            </div>
+        </div>
+
+        <div class="vine-connector" aria-hidden="true">🌱 🌿 🌱</div>
+
+        <!-- Карточка родителя — Александра -->
+        <div class="card parent">
+            <div class="card-header">
+                <div class="card-icon">👩</div>
+                <div class="card-title-group">
+                    <span class="card-label">💛 Родитель</span>
+                    <span class="card-name">Александра</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="info-row">
+                    <span class="row-icon">👨‍👦‍👦</span>
+                    <span class="row-label">Мои сыновья:</span>
+                    <span class="row-value">Илья — 12 лет, Ринат — 11 лет, Руслан — 6 лет</span>
+                </div>
+                <div class="info-row">
+                    <span class="row-icon">⚡</span>
+                    <span class="row-label">Суперспособность:</span>
+                    <span class="row-value">
+                        <span class="superpower-badge">🏃‍♀️ Быстро бегаю</span>
+                    </span>
+                </div>
+                <!-- Фото Александры под суперспособностью -->
+                <div class="image-row">
+                    <img src="https://www.tatar-inform.ru/images/uploads/489b279fd623fbbb5bb8bb34b7d91178.jpg" alt="Фото Александры" />
+                </div>
+            </div>
+        </div>
+
+        <p class="footer-note">
+            ✨ В джунглях жизни <span>Ринат</span> и <span>Александра</span> — сила друг друга ✨
+        </p>
+    </div>
+
+</body>
+</html>
